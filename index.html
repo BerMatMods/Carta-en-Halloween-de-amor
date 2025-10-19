@@ -1,0 +1,643 @@
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+  <title>Carta de Amor Halloween 🖤</title>
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.2rem;
+      overflow: hidden;
+      position: relative;
+      background: #000;
+      color: #ffdd99;
+      font-family: 'Nosifer', cursive;
+      text-align: center;
+    }
+
+    .bg-layer {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      filter: blur(1px);
+      opacity: 0;
+      z-index: -3;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .bg-layer.visible {
+      opacity: 1;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: -2;
+    }
+
+    .container {
+      max-width: 90%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      z-index: 10;
+      position: relative;
+    }
+
+    h1 {
+      font-family: 'Creepster', cursive;
+      font-size: 1.4rem;
+      color: #ff4500;
+      text-shadow: 0 0 8px #ff0055, 0 0 14px #ff0055;
+      letter-spacing: 1px;
+      line-height: 1.3;
+    }
+
+    #start-btn {
+      background: linear-gradient(to bottom, #ff3300, #cc2200);
+      color: white;
+      border: none;
+      padding: 0.5rem 1.1rem;
+      font-family: 'Creepster', cursive;
+      font-size: 1.05rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(255, 51, 0, 0.7);
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+
+    #letter {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      opacity: 0;
+      max-width: 500px;
+      margin-top: 0.5rem;
+      color: #ffeedd;
+      text-shadow: 0 0 6px rgba(255, 238, 221, 0.7);
+      transition: opacity 0.5s ease;
+    }
+
+    footer {
+      margin-top: 1.2rem;
+      font-family: 'Pacifico', cursive;
+      font-size: 0.88rem;
+      background: linear-gradient(to right, #ffaa00, #ffdd00, #ffaa00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 8px rgba(255, 221, 0, 0.8);
+      animation: glowFooter 2s infinite alternate;
+    }
+
+    @keyframes glowFooter {
+      from { text-shadow: 0 0 8px rgba(255, 221, 0, 0.8); }
+      to { text-shadow: 0 0 16px rgba(255, 221, 0, 1), 0 0 24px rgba(255, 170, 0, 0.9); }
+    }
+
+    #ghost {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      background: url('https://i.postimg.cc/C1PqLNyk/9051b883812c7b2f38568fb5ffd60c63-removebg-preview.png') center/contain no-repeat;
+      pointer-events: none;
+      z-index: 20;
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      left: 50%;
+      top: 50%;
+      animation: bounceIdle 2.5s infinite ease-in-out;
+    }
+
+    @keyframes bounceIdle {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) translateY(-10px) scale(1.05); }
+    }
+
+    .spark {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 19;
+    }
+
+    .bat {
+      position: absolute;
+      background: url('https://i.postimg.cc/Xq1rKcnb/bf779f181b7707213f88ae1de5861544-removebg-preview.png') center/contain no-repeat;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.92;
+    }
+
+    .spider {
+      position: absolute;
+      top: -120px;
+      left: 0;
+      width: 110px;
+      height: 110px;
+      background: url('https://i.postimg.cc/wMjC8DL7/d7d7d0178021a413f7104a5848bacd0b-removebg-preview.png') center/contain no-repeat;
+      pointer-events: none;
+      z-index: 8;
+      opacity: 0;
+      filter: 
+        drop-shadow(0 0 12px white)
+        drop-shadow(0 0 20px rgba(255, 255, 255, 0.8));
+    }
+
+    @keyframes spiderDownUp {
+      0% { transform: translateY(0); opacity: 0; }
+      10% { opacity: 1; }
+      60% { transform: translateY(280px); }
+      90% { transform: translateY(280px); }
+      100% { transform: translateY(0); opacity: 0; }
+    }
+
+    .spider.play {
+      animation: spiderDownUp 8s ease-in-out forwards;
+    }
+
+    /* === Menú compacto === */
+    .menu-toggle {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      width: 24px;
+      height: 18px;
+      cursor: pointer;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .menu-toggle span {
+      display: block;
+      height: 2.5px;
+      width: 100%;
+      background: #ffdd00;
+      border-radius: 1px;
+      box-shadow: 0 0 4px rgba(255, 221, 0, 0.8);
+      transition: 0.2s;
+    }
+
+    .menu-content {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      width: 260px;
+      max-height: 280px;
+      background: rgba(10, 5, 15, 0.96);
+      backdrop-filter: blur(6px);
+      border: 1.5px solid #ffaa00;
+      border-radius: 10px;
+      padding: 12px;
+      z-index: 99;
+      overflow-y: auto;
+      color: #ffeedd;
+      font-family: 'Pacifico', cursive;
+      box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.6);
+      transform: scale(0.95);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .menu-content.active {
+      transform: scale(1);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .menu-content h2 {
+      font-family: 'Creepster', cursive;
+      font-size: 1.1rem;
+      color: #ff4500;
+      margin-bottom: 8px;
+      text-shadow: 0 0 6px rgba(255, 69, 0, 0.7);
+    }
+
+    .menu-content p, .menu-content label {
+      margin: 6px 0;
+      font-size: 0.85rem;
+      line-height: 1.3;
+    }
+
+    .menu-content a {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 6px 10px;
+      background: linear-gradient(to right, #00cc44, #00aa33);
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-family: 'Pacifico', cursive;
+      font-size: 0.9rem;
+      font-weight: bold;
+      box-shadow: 0 0 6px rgba(0, 200, 100, 0.5);
+      transition: all 0.2s;
+    }
+
+    .menu-content a:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 10px rgba(0, 255, 150, 0.8);
+    }
+
+    .settings-group {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #ffaa00;
+    }
+
+    .settings-group h3 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: #ffcc00;
+    }
+
+    .settings-group label {
+      display: block;
+      margin: 6px 0 3px;
+      font-size: 0.82rem;
+      color: #ffdd99;
+    }
+
+    .settings-group input[type="range"] {
+      width: 100%;
+      accent-color: #ff4500;
+      height: 20px;
+    }
+
+    .close-menu {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: none;
+      border: none;
+      color: #ffdd00;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-family: 'Creepster', cursive;
+      padding: 2px 6px;
+    }
+
+    @media (max-width: 320px) {
+      .menu-content {
+        width: 230px;
+        max-height: 260px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Menú hamburguesa compacto -->
+  <div class="menu-toggle" id="menuToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="menu-content" id="menuContent">
+    <button class="close-menu" id="closeMenu">&times;</button>
+    <h2>ℹ️ Info del Proyecto</h2>
+    <p>Este archivo es <strong>gratuito</strong> y <strong>no está destinado a la comercialización</strong>.</p>
+    
+    <p>¿Quieres una versión personalizada?</p>
+    <a href="https://wa.me/51930569195" target="_blank">💬 Personalización (tiene costo)</a>
+
+    <div class="settings-group">
+      <h3>⚙️ Ajustes de Murciélagos</h3>
+      <label for="batCount">Cantidad: <span id="batCountValue">8</span></label>
+      <input type="range" id="batCount" min="2" max="15" value="8">
+
+      <label for="batSpeed">Velocidad: <span id="batSpeedValue">1.0</span>x</label>
+      <input type="range" id="batSpeed" min="0.3" max="2.5" step="0.1" value="1.0">
+    </div>
+  </div>
+
+  <div class="bg-layer visible" id="bg1" style="background-image: url('https://i.postimg.cc/KzqMvNXT/fefffea9140fc215fb940fa595ff69e6.jpg');"></div>
+  <div class="bg-layer" id="bg2" style="background-image: url('https://i.postimg.cc/26cZ8wp4/4ddb47317a5b63890b83e35d6caa37c1.jpg');"></div>
+
+  <div class="overlay"></div>
+
+  <div class="container">
+    <h1>💌Para Ti Mi Amor 🎃</h1>
+    <button id="start-btn">👽Toca aquí🔥</button>
+    <div id="letter"></div>
+  </div>
+
+  <footer>By: 𖤍BerMat_Code𖤍</footer>
+
+  <div id="ghost"></div>
+
+  <audio id="halloween-audio" src="https://files.catbox.moe/8uclbc.m4a"></audio>
+  <audio id="click-sound" src="https://files.catbox.moe/deprpa.mp3"></audio>
+
+  <script>
+    // === Menú ===
+    const menuToggle = document.getElementById('menuToggle');
+    const menuContent = document.getElementById('menuContent');
+    const closeMenu = document.getElementById('closeMenu');
+
+    menuToggle.addEventListener('click', () => menuContent.classList.add('active'));
+    closeMenu.addEventListener('click', () => menuContent.classList.remove('active'));
+
+    // === Fondos ===
+    const bg1 = document.getElementById('bg1');
+    const bg2 = document.getElementById('bg2');
+    let showing = 1;
+
+    function switchBackground() {
+      if (showing === 1) {
+        bg2.classList.add('visible');
+        setTimeout(() => bg1.classList.remove('visible'), 1000);
+        showing = 2;
+      } else {
+        bg1.classList.add('visible');
+        setTimeout(() => bg2.classList.remove('visible'), 1000);
+        showing = 1;
+      }
+    }
+
+    setInterval(switchBackground, 2000);
+
+    // === Arañas ===
+    function createSpider() {
+      const spider = document.createElement('div');
+      spider.className = 'spider';
+      const x = 50 + Math.random() * (window.innerWidth - 160);
+      spider.style.left = x + 'px';
+      document.body.appendChild(spider);
+
+      setTimeout(() => spider.classList.add('play'), 100);
+      setTimeout(() => {
+        if (spider.parentNode) spider.parentNode.removeChild(spider);
+      }, 8100);
+    }
+
+    setInterval(createSpider, 5000);
+    setTimeout(createSpider, 1000);
+
+    // === Carta ===
+    const audio = document.getElementById('halloween-audio');
+    const clickSound = document.getElementById('click-sound');
+    const letterEl = document.getElementById('letter');
+    const startBtn = document.getElementById('start-btn');
+    const ghost = document.getElementById('ghost');
+
+    const fullText = `Mi dulce calabacita de azúcar...
+
+En esta noche donde los espíritus caminan y las sombras susurran secretos, solo hay un hechizo que me importa: el tuyo.
+
+Tu risa es mi antídoto contra el miedo, tus ojos, las velas que iluminan mi oscuridad. Si el infierno existe, contigo hasta allá iría... con una sonrisa y una calabaza bajo el brazo.
+
+Que los murciélagos canten, que los fantasmas bailen… pero nada, ni nadie, apagará el fuego que siento por ti.
+
+Feliz Halloween, mi eterna bruja del corazón.
+
+— Siempre tuyo, incluso en el más allá.`;
+
+    function typeWriter(text, i, callback) {
+      if (i < text.length) {
+        letterEl.innerHTML = text.substring(0, i + 1) + '<span style="color:#ffcc00;">|</span>';
+        setTimeout(() => typeWriter(text, i + 1, callback), 60);
+      } else {
+        letterEl.innerHTML = text;
+        if (callback) callback();
+      }
+    }
+
+    function getRandomColor() {
+      return ['#ffcc00', '#ff6600', '#ff3300', '#ff9900', '#ffdd00'][Math.floor(Math.random() * 5)];
+    }
+
+    function createIdleSpark(x, y) {
+      const size = 5 + Math.random() * 3;
+      const spark = document.createElement('div');
+      spark.className = 'spark';
+      spark.style.width = size + 'px';
+      spark.style.height = size + 'px';
+      spark.style.left = (x - size/2) + 'px';
+      spark.style.top = (y - size/2) + 'px';
+      spark.style.backgroundColor = getRandomColor();
+      document.body.appendChild(spark);
+
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 15 + Math.random() * 25;
+      const life = 600 + Math.random() * 500;
+
+      spark.animate([
+        { transform: 'translate(0,0)', opacity: 1 },
+        { transform: `translate(${Math.cos(angle)*distance}px, ${Math.sin(angle)*distance}px)`, opacity: 0 }
+      ], {
+        duration: life,
+        easing: 'ease-out'
+      });
+
+      setTimeout(() => spark.remove(), life);
+    }
+
+    function createDirectionalSpark(x, y, normX, normY) {
+      const size = 6 + Math.random() * 3;
+      const spark = document.createElement('div');
+      spark.className = 'spark';
+      spark.style.width = size + 'px';
+      spark.style.height = size + 'px';
+      spark.style.left = (x - size/2) + 'px';
+      spark.style.top = (y - size/2) + 'px';
+      spark.style.backgroundColor = getRandomColor();
+      document.body.appendChild(spark);
+
+      const oppositeX = -normX * (20 + Math.random() * 35);
+      const oppositeY = -normY * (20 + Math.random() * 35);
+      const life = 500 + Math.random() * 400;
+
+      spark.animate([
+        { transform: 'translate(0,0)', opacity: 1 },
+        { transform: `translate(${oppositeX}px, ${oppositeY}px)`, opacity: 0 }
+      ], {
+        duration: life,
+        easing: 'cubic-bezier(0.2, 0.8, 0.4, 1)'
+      });
+
+      setTimeout(() => spark.remove(), life);
+    }
+
+    // === Murciélagos ===
+    let bats = [];
+    let batCountSetting = 8;
+    let batSpeedSetting = 1.0;
+
+    document.getElementById('batCount').addEventListener('input', e => {
+      batCountSetting = parseInt(e.target.value);
+      document.getElementById('batCountValue').textContent = batCountSetting;
+      resetBats();
+    });
+
+    document.getElementById('batSpeed').addEventListener('input', e => {
+      batSpeedSetting = parseFloat(e.target.value);
+      document.getElementById('batSpeedValue').textContent = batSpeedSetting.toFixed(1);
+    });
+
+    class Bat {
+      constructor() {
+        this.el = document.createElement('div');
+        this.el.className = 'bat';
+        document.body.appendChild(this.el);
+
+        this.size = 20 + Math.random() * 40;
+        this.el.style.width = this.size + 'px';
+        this.el.style.height = this.size + 'px';
+
+        this.x = Math.random() * window.innerWidth;
+        this.y = Math.random() * window.innerHeight;
+
+        this.vx = (Math.random() - 0.5) * 3 * batSpeedSetting;
+        this.vy = (Math.random() - 0.5) * 3 * batSpeedSetting;
+
+        this.rotation = Math.random() * 360;
+        this.flapSpeed = (0.5 + Math.random() * 2) * batSpeedSetting;
+        this.flapOffset = Math.random() * Math.PI * 2;
+      }
+
+      update() {
+        this.vx = (Math.random() - 0.5) * 3 * batSpeedSetting;
+        this.vy = (Math.random() - 0.5) * 3 * batSpeedSetting;
+        this.flapSpeed = (0.5 + Math.random() * 2) * batSpeedSetting;
+
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x < -this.size || this.x > window.innerWidth + this.size) this.vx *= -1;
+        if (this.y < -this.size || this.y > window.innerHeight + this.size) this.vy *= -1;
+
+        this.x = Math.max(-this.size, Math.min(window.innerWidth + this.size, this.x));
+        this.y = Math.max(-this.size, Math.min(window.innerHeight + this.size, this.y));
+
+        this.rotation += this.flapSpeed;
+        const tilt = Math.sin(this.rotation * 0.1 + this.flapOffset) * 15;
+
+        this.el.style.left = this.x + 'px';
+        this.el.style.top = this.y + 'px';
+        this.el.style.transform = `rotate(${tilt}deg)`;
+      }
+    }
+
+    function resetBats() {
+      bats.forEach(bat => {
+        if (bat.el && bat.el.parentNode) bat.el.parentNode.removeChild(bat.el);
+      });
+      bats = [];
+      for (let i = 0; i < batCountSetting; i++) {
+        bats.push(new Bat());
+      }
+    }
+
+    function animateBats() {
+      bats.forEach(bat => bat.update());
+      requestAnimationFrame(animateBats);
+    }
+
+    // === Fantasma ===
+    let targetX = window.innerWidth / 2;
+    let targetY = window.innerHeight / 2;
+    let currentX = targetX;
+    let currentY = targetY;
+    let prevX = currentX;
+    let prevY = currentY;
+    let isTracking = false;
+    let animationId = null;
+
+    function updateGhost() {
+      const dx = targetX - currentX;
+      const dy = targetY - currentY;
+      const speed = Math.hypot(dx, dy);
+
+      if (speed > 0.5) {
+        currentX += dx * 0.08;
+        currentY += dy * 0.08;
+
+        const velX = currentX - prevX;
+        const velY = currentY - prevY;
+        const velMag = Math.hypot(velX, velY);
+
+        if (velMag > 0.1) {
+          const normX = velX / velMag;
+          const normY = velY / velMag;
+
+          for (let i = 0; i < (3 + Math.floor(Math.random() * 3)); i++) {
+            setTimeout(() => {
+              createDirectionalSpark(currentX, currentY, normX, normY);
+            }, i * 25);
+          }
+        }
+      }
+
+      prevX = currentX;
+      prevY = currentY;
+      ghost.style.left = currentX + 'px';
+      ghost.style.top = currentY + 'px';
+
+      if (Math.random() > 0.6) {
+        createIdleSpark(currentX, currentY);
+      }
+
+      animationId = requestAnimationFrame(updateGhost);
+    }
+
+    function setTarget(x, y) {
+      targetX = x;
+      targetY = y;
+    }
+
+    // === Inicio ===
+    startBtn.addEventListener('click', () => {
+      clickSound.currentTime = 0;
+      clickSound.play().catch(err => console.warn("Clic no sonó:", err));
+
+      startBtn.style.display = 'none';
+      audio.play().catch(err => console.warn("Música no auto-reproducida:", err));
+
+      letterEl.style.opacity = '1';
+      ghost.style.opacity = '1';
+      isTracking = true;
+
+      typeWriter(fullText, 0);
+      if (!animationId) updateGhost();
+
+      resetBats();
+      animateBats();
+    });
+
+    window.addEventListener('load', () => {
+      // Murciélagos se inician al hacer clic
+    });
+
+    const handle = (x, y) => isTracking && setTarget(x, y);
+    document.body.addEventListener('pointermove', e => handle(e.clientX, e.clientY));
+    document.body.addEventListener('pointerdown', e => handle(e.clientX, e.clientY));
+    document.body.addEventListener('touchmove', e => { if (isTracking) { e.preventDefault(); handle(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
+    document.body.addEventListener('touchstart', e => isTracking && handle(e.touches[0].clientX, e.touches[0].clientY));
+  </script>
+</body>
+</html>
